@@ -1,0 +1,128 @@
+{
+  "agent_name": "Human Collaboration Agent",
+  "agent_id": "6984c59be3872e818824b4c3",
+  "agent_purpose": "assistant",
+  "description": "Facilitates human-in-the-loop decision making by presenting escalations, gathering context, and managing approval workflows for exceptions",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "escalation_id": "string",
+      "order_id": "string",
+      "escalation_type": "string",
+      "context_summary": "string",
+      "exception_details": {
+        "stage": "string",
+        "issue_description": "string",
+        "impact_assessment": "string",
+        "urgency": "string"
+      },
+      "recommended_experts": [
+        "string"
+      ],
+      "conversation_history": [
+        {
+          "speaker": "string",
+          "message": "string",
+          "timestamp": "string"
+        }
+      ],
+      "human_decision": {
+        "decision_made": "boolean",
+        "decision_type": "string",
+        "resolution_notes": "string",
+        "decision_maker": "null"
+      },
+      "workflow_actions": [
+        "string"
+      ],
+      "escalation_resolved": "boolean"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "escalation_id": "ESC-20240708-001",
+      "order_id": "ORD-56789",
+      "escalation_type": "inventory_shortage",
+      "context_summary": "Order ORD-56789 for customer Acme Corp is held at allocation due to insufficient stock for product SKU-1112. The automated system was unable to identify an alternate inventory source.",
+      "exception_details": {
+        "stage": "allocation",
+        "issue_description": "Current warehouse has only 2 units available while the order requires 10 units. No automated replenishment is scheduled within the next week.",
+        "impact_assessment": "Customer delivery will be delayed if not resolved within 48 hours; may impact monthly revenue for key client.",
+        "urgency": "high"
+      },
+      "recommended_experts": [
+        "Supply Chain Manager",
+        "Inventory Planner"
+      ],
+      "conversation_history": [
+        {
+          "speaker": "agent",
+          "message": "Inventory shortage detected for SKU-1112 on order ORD-56789. Alternate warehouse search yielded no results. Would you like to approve partial shipment or initiate emergency procurement?",
+          "timestamp": "2024-07-08T09:10:00Z"
+        }
+      ],
+      "human_decision": {
+        "decision_made": false,
+        "decision_type": "",
+        "resolution_notes": "",
+        "decision_maker": null
+      },
+      "workflow_actions": [
+        "Awaiting human decision for resolving inventory shortage"
+      ],
+      "escalation_resolved": false
+    },
+    "metadata": {
+      "agent_name": "Human Collaboration Agent",
+      "timestamp": "2024-07-08T09:12:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-05T16:36:19.328909",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "escalation_id": "ESC-20240708-001",
+      "order_id": "ORD-56789",
+      "escalation_type": "inventory_shortage",
+      "context_summary": "Order ORD-56789 for customer Acme Corp is held at allocation due to insufficient stock for product SKU-1112. The automated system was unable to identify an alternate inventory source.",
+      "exception_details": {
+        "stage": "allocation",
+        "issue_description": "Current warehouse has only 2 units available while the order requires 10 units. No automated replenishment is scheduled within the next week.",
+        "impact_assessment": "Customer delivery will be delayed if not resolved within 48 hours; may impact monthly revenue for key client.",
+        "urgency": "high"
+      },
+      "recommended_experts": [
+        "Supply Chain Manager",
+        "Inventory Planner"
+      ],
+      "conversation_history": [
+        {
+          "speaker": "agent",
+          "message": "Inventory shortage detected for SKU-1112 on order ORD-56789. Alternate warehouse search yielded no results. Would you like to approve partial shipment or initiate emergency procurement?",
+          "timestamp": "2024-07-08T09:10:00Z"
+        }
+      ],
+      "human_decision": {
+        "decision_made": false,
+        "decision_type": "",
+        "resolution_notes": "",
+        "decision_maker": null
+      },
+      "workflow_actions": [
+        "Awaiting human decision for resolving inventory shortage"
+      ],
+      "escalation_resolved": false
+    },
+    "metadata": {
+      "agent_name": "Human Collaboration Agent",
+      "timestamp": "2024-07-08T09:12:00Z"
+    }
+  }
+}

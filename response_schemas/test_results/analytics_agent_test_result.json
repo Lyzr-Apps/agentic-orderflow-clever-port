@@ -1,0 +1,124 @@
+{
+  "agent_name": "Analytics Agent",
+  "agent_id": "6984c5c187b7359b157dbe0e",
+  "test_message": "Show me orders stuck in credit check this week with breakdown by customer and value.",
+  "expected_purpose": "analytics",
+  "timestamp": "2026-02-05T16:35:12.416361",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "query_type": "stuck_orders",
+      "analysis_summary": "This week's analysis reveals a notable volume of orders stalled at the credit check stage, with significant value concentration among a select group of customers. Immediate attention to high-value customers and recurring credit check issues is recommended to accelerate order processing and reduce order latency.",
+      "metrics": {
+        "total_orders": 1290,
+        "orders_processed": 1123,
+        "orders_in_progress": 107,
+        "orders_stuck": 60,
+        "average_processing_time": 36,
+        "automation_rate": 85,
+        "exception_rate": 6
+      },
+      "trends": [
+        {
+          "period": "This week vs Last week",
+          "metric": "orders_stuck_in_credit_check",
+          "value": 60,
+          "change": 15
+        },
+        {
+          "period": "This week",
+          "metric": "average_stuck_order_value",
+          "value": 10850,
+          "change": 8
+        }
+      ],
+      "top_issues": [
+        {
+          "issue": "Extended credit review delays for high-value customers",
+          "count": 18,
+          "impact": "Significant order value at risk of fulfillment delays"
+        },
+        {
+          "issue": "Credit limit exceeded notifications not promptly actioned",
+          "count": 11,
+          "impact": "Recurring bottleneck impacting order cycle time"
+        }
+      ],
+      "recommendations": [
+        "Prioritize manual review or escalation for high-value customers facing credit check delays.",
+        "Implement automated notifications for expiring or exceeded credit limits to expedite decisions.",
+        "Review and optimize credit policy thresholds for frequently delayed customers.",
+        "Enhance collaboration with the credit control team to reduce bottlenecks."
+      ],
+      "drill_down_data": {
+        "dispute_breakdown": [],
+        "stage_performance": [
+          {
+            "stage": "Credit Check",
+            "avg_time": 49,
+            "completion_rate": 92
+          }
+        ],
+        "stuck_order_reasons": [
+          {
+            "reason": "Manual credit review pending",
+            "count": 28
+          },
+          {
+            "reason": "Credit documentation missing",
+            "count": 14
+          },
+          {
+            "reason": "Automated credit check system error",
+            "count": 10
+          },
+          {
+            "reason": "Credit limit exceeded, awaiting override",
+            "count": 8
+          }
+        ]
+      },
+      "visualization_data": {
+        "orders_stuck_by_customer": [
+          {
+            "customer": "Acme Corp",
+            "orders_stuck": 12,
+            "total_stuck_value": 145000
+          },
+          {
+            "customer": "Global Solutions Ltd",
+            "orders_stuck": 9,
+            "total_stuck_value": 113000
+          },
+          {
+            "customer": "Smith Distributors",
+            "orders_stuck": 7,
+            "total_stuck_value": 102500
+          },
+          {
+            "customer": "Delta Industries",
+            "orders_stuck": 6,
+            "total_stuck_value": 78500
+          },
+          {
+            "customer": "BrightStar Logistics",
+            "orders_stuck": 4,
+            "total_stuck_value": 53400
+          },
+          {
+            "customer": "Other",
+            "orders_stuck": 22,
+            "total_stuck_value": 181000
+          }
+        ]
+      }
+    },
+    "metadata": {
+      "agent_name": "Analytics Agent",
+      "timestamp": "2024-06-10T09:15:27Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"query_type\": \"stuck_orders\",\n    \"analysis_summary\": \"This week's analysis reveals a notable volume of orders stalled at the credit check stage, with significant value concentration among a select group of customers. Immediate attention to high-value customers and recurring credit check issues is recommended to accelerate order processing and reduce order latency.\",\n    \"metrics\": {\n      \"total_orders\": 1290,\n      \"orders_processed\": 1123,\n      \"orders_in_progress\": 107,\n      \"orders_stuck\": 60,\n      \"average_processing_time\": 36,\n      \"automation_rate\": 85,\n      \"exception_rate\": 6\n    },\n    \"trends\": [\n      {\n        \"period\": \"This week vs Last week\",\n        \"metric\": \"orders_stuck_in_credit_check\",\n        \"value\": 60,\n        \"change\": 15\n      },\n      {\n        \"period\": \"This week\",\n        \"metric\": \"average_stuck_order_value\",\n        \"value\": 10850,\n        \"change\": 8\n      }\n    ],\n    \"top_issues\": [\n      {\n        \"issue\": \"Extended credit review delays for high-value customers\",\n        \"count\": 18,\n        \"impact\": \"Significant order value at risk of fulfillment delays\"\n      },\n      {\n        \"issue\": \"Credit limit exceeded notifications not promptly actioned\",\n        \"count\": 11,\n        \"impact\": \"Recurring bottleneck impacting order cycle time\"\n      }\n    ],\n    \"recommendations\": [\n      \"Prioritize manual review or escalation for high-value customers facing credit check delays.\",\n      \"Implement automated notifications for expiring or exceeded credit limits to expedite decisions.\",\n      \"Review and optimize credit policy thresholds for frequently delayed customers.\",\n      \"Enhance collaboration with the credit control team to reduce bottlenecks.\"\n    ],\n    \"drill_down_data\": {\n      \"dispute_breakdown\": [],\n      \"stage_performance\": [\n        {\n          \"stage\": \"Credit Check\",\n          \"avg_time\": 49,\n          \"completion_rate\": 92\n        }\n      ],\n      \"stuck_order_reasons\": [\n        {\n          \"reason\": \"Manual credit review pending\",\n          \"count\": 28\n        },\n        {\n          \"reason\": \"Credit documentation missing\",\n          \"count\": 14\n        },\n        {\n          \"reason\": \"Automated credit check system error\",\n          \"count\": 10\n        },\n        {\n          \"reason\": \"Credit limit exceeded, awaiting override\",\n          \"count\": 8\n        }\n      ]\n    },\n    \"visualization_data\": {\n      \"orders_stuck_by_customer\": [\n        {\n          \"customer\": \"Acme Corp\",\n          \"orders_stuck\": 12,\n          \"total_stuck_value\": 145000\n        },\n        {\n          \"customer\": \"Global Solutions Ltd\",\n          \"orders_stuck\": 9,\n          \"total_stuck_value\": 113000\n        },\n        {\n          \"customer\": \"Smith Distributors\",\n          \"orders_stuck\": 7,\n          \"total_stuck_value\": 102500\n        },\n        {\n          \"customer\": \"Delta Industries\",\n          \"orders_stuck\": 6,\n          \"total_stuck_value\": 78500\n        },\n        {\n          \"customer\": \"BrightStar Logistics\",\n          \"orders_stuck\": 4,\n          \"total_stuck_value\": 53400\n        },\n        {\n          \"customer\": \"Other\",\n          \"orders_stuck\": 22,\n          \"total_stuck_value\": 181000\n        }\n      ]\n    }\n  },\n  \"metadata\": {\n    \"agent_name\": \"Analytics Agent\",\n    \"timestamp\": \"2024-06-10T09:15:27Z\"\n  }\n}"
+}

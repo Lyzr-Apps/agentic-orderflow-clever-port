@@ -1,0 +1,182 @@
+{
+  "agent_name": "Order Processing Coordinator",
+  "agent_id": "6984c576e3872e818824b4c2",
+  "agent_purpose": "manager",
+  "description": "Manager agent that orchestrates the complete order-to-cash workflow by coordinating validation, credit check, inventory allocation, invoicing, and dispute resolution sub-agents",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "workflow_status": "string",
+      "order_id": "string",
+      "processing_stages": {
+        "validation": {
+          "status": "string",
+          "agent": "string",
+          "result_summary": "string"
+        },
+        "credit_check": {
+          "status": "string",
+          "agent": "string",
+          "result_summary": "string"
+        },
+        "inventory": {
+          "status": "string",
+          "agent": "string",
+          "result_summary": "string"
+        },
+        "invoicing": {
+          "status": "string",
+          "agent": "string",
+          "result_summary": "string"
+        },
+        "dispute_resolution": {
+          "status": "string",
+          "agent": "string",
+          "result_summary": "string"
+        }
+      },
+      "escalations": [
+        {
+          "stage": "string",
+          "reason": "string",
+          "severity": "string",
+          "requires_human": "boolean"
+        }
+      ],
+      "order_summary": {
+        "customer_id": "string",
+        "total_amount": "number",
+        "payment_status": "string",
+        "fulfillment_status": "string",
+        "invoice_id": "null"
+      },
+      "next_actions": [
+        "string"
+      ],
+      "human_intervention_required": "boolean"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "error",
+    "result": {
+      "workflow_status": "escalation_required",
+      "order_id": "",
+      "processing_stages": {
+        "validation": {
+          "status": "failed",
+          "agent": "Order Validation Agent",
+          "result_summary": "Order validation failed. Essential order details\u2014such as product data, pricing information, and customer record\u2014were not provided. The order cannot proceed without these inputs."
+        },
+        "credit_check": {
+          "status": "pending",
+          "agent": "Credit Check Agent",
+          "result_summary": "Credit check not performed due to validation failure."
+        },
+        "inventory": {
+          "status": "pending",
+          "agent": "Inventory Allocation Agent",
+          "result_summary": "Inventory allocation not performed due to validation failure."
+        },
+        "invoicing": {
+          "status": "pending",
+          "agent": "Invoice Generation Agent",
+          "result_summary": "Invoice generation not performed due to validation failure."
+        },
+        "dispute_resolution": {
+          "status": "skipped",
+          "agent": "Dispute Resolution Agent",
+          "result_summary": "Dispute resolution not required at this stage."
+        }
+      },
+      "escalations": [
+        {
+          "stage": "validation",
+          "reason": "Order details missing: No product, pricing, or customer information provided.",
+          "severity": "high",
+          "requires_human": true
+        }
+      ],
+      "order_summary": {
+        "customer_id": "",
+        "total_amount": 0,
+        "payment_status": "pending",
+        "fulfillment_status": "unavailable",
+        "invoice_id": null
+      },
+      "next_actions": [
+        "Submit complete order data including product, pricing, and customer details.",
+        "Restart validation when data is provided."
+      ],
+      "human_intervention_required": true
+    },
+    "metadata": {
+      "agent_name": "Order Processing Coordinator",
+      "timestamp": "2024-06-14T07:12:36Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-05T16:35:52.749173",
+  "test_message_used": "Process this request and coordinate sub-agents",
+  "actual_test_response": {
+    "status": "error",
+    "result": {
+      "workflow_status": "escalation_required",
+      "order_id": "",
+      "processing_stages": {
+        "validation": {
+          "status": "failed",
+          "agent": "Order Validation Agent",
+          "result_summary": "Order validation failed. Essential order details\u2014such as product data, pricing information, and customer record\u2014were not provided. The order cannot proceed without these inputs."
+        },
+        "credit_check": {
+          "status": "pending",
+          "agent": "Credit Check Agent",
+          "result_summary": "Credit check not performed due to validation failure."
+        },
+        "inventory": {
+          "status": "pending",
+          "agent": "Inventory Allocation Agent",
+          "result_summary": "Inventory allocation not performed due to validation failure."
+        },
+        "invoicing": {
+          "status": "pending",
+          "agent": "Invoice Generation Agent",
+          "result_summary": "Invoice generation not performed due to validation failure."
+        },
+        "dispute_resolution": {
+          "status": "skipped",
+          "agent": "Dispute Resolution Agent",
+          "result_summary": "Dispute resolution not required at this stage."
+        }
+      },
+      "escalations": [
+        {
+          "stage": "validation",
+          "reason": "Order details missing: No product, pricing, or customer information provided.",
+          "severity": "high",
+          "requires_human": true
+        }
+      ],
+      "order_summary": {
+        "customer_id": "",
+        "total_amount": 0,
+        "payment_status": "pending",
+        "fulfillment_status": "unavailable",
+        "invoice_id": null
+      },
+      "next_actions": [
+        "Submit complete order data including product, pricing, and customer details.",
+        "Restart validation when data is provided."
+      ],
+      "human_intervention_required": true
+    },
+    "metadata": {
+      "agent_name": "Order Processing Coordinator",
+      "timestamp": "2024-06-14T07:12:36Z"
+    }
+  }
+}

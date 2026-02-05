@@ -1,0 +1,34 @@
+{
+  "agent_name": "Credit Check Agent",
+  "agent_id": "6984c5102309e1f6b8e94ef6",
+  "test_message": "Assess creditworthiness for Acme Manufacturing. Current credit limit $100,000, outstanding balance $45,000, payment history 98% on-time, requesting order value $25,000.",
+  "expected_purpose": "credit_assessor",
+  "timestamp": "2026-02-05T16:34:28.864696",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "credit_status": "approved",
+      "customer_id": "Acme Manufacturing",
+      "order_id": "",
+      "credit_limit": 100000,
+      "order_value": 25000,
+      "available_credit": 55000,
+      "risk_level": "low",
+      "payment_history": {
+        "on_time_percentage": 98,
+        "outstanding_balance": 45000,
+        "overdue_invoices": 0
+      },
+      "risk_factors": [],
+      "recommended_action": "approve",
+      "approval_conditions": []
+    },
+    "metadata": {
+      "agent_name": "Credit Check Agent",
+      "timestamp": "2024-06-12T12:00:00Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"credit_status\": \"approved\",\n    \"customer_id\": \"Acme Manufacturing\",\n    \"order_id\": \"\",\n    \"credit_limit\": 100000,\n    \"order_value\": 25000,\n    \"available_credit\": 55000,\n    \"risk_level\": \"low\",\n    \"payment_history\": {\n      \"on_time_percentage\": 98,\n      \"outstanding_balance\": 45000,\n      \"overdue_invoices\": 0\n    },\n    \"risk_factors\": [],\n    \"recommended_action\": \"approve\",\n    \"approval_conditions\": []\n  },\n  \"metadata\": {\n    \"agent_name\": \"Credit Check Agent\",\n    \"timestamp\": \"2024-06-12T12:00:00Z\"\n  }\n}"
+}

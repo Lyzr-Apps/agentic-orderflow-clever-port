@@ -1,0 +1,133 @@
+{
+  "agent_name": "Inventory Allocation Agent",
+  "agent_id": "6984c525fe7be79dde302256",
+  "agent_purpose": "inventory_manager",
+  "description": "Manages inventory availability, allocates stock for orders, creates reservations, and identifies backorder requirements",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "allocation_status": "string",
+      "order_id": "string",
+      "items": [
+        {
+          "product_id": "string",
+          "requested_quantity": "number",
+          "allocated_quantity": "number",
+          "warehouse_location": "string",
+          "availability_status": "string"
+        }
+      ],
+      "fulfillment_percentage": "number",
+      "stock_reservations": [
+        {
+          "product_id": "string",
+          "quantity": "number",
+          "reservation_id": "string",
+          "expires_at": "string"
+        }
+      ],
+      "backorder_items": [
+        "any"
+      ],
+      "recommended_action": "string",
+      "notes": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "allocation_status": "fully_allocated",
+      "order_id": "ORDER12345",
+      "items": [
+        {
+          "product_id": "SKU-001",
+          "requested_quantity": 10,
+          "allocated_quantity": 10,
+          "warehouse_location": "WH-NY-001",
+          "availability_status": "available"
+        },
+        {
+          "product_id": "SKU-002",
+          "requested_quantity": 5,
+          "allocated_quantity": 5,
+          "warehouse_location": "WH-CA-002",
+          "availability_status": "available"
+        }
+      ],
+      "fulfillment_percentage": 100,
+      "stock_reservations": [
+        {
+          "product_id": "SKU-001",
+          "quantity": 10,
+          "reservation_id": "RES-987654",
+          "expires_at": "2024-07-04T15:00:00Z"
+        },
+        {
+          "product_id": "SKU-002",
+          "quantity": 5,
+          "reservation_id": "RES-123456",
+          "expires_at": "2024-07-04T15:00:00Z"
+        }
+      ],
+      "backorder_items": [],
+      "recommended_action": "fulfill",
+      "notes": "All requested items have been fully allocated and reserved. No backorders required."
+    },
+    "metadata": {
+      "agent_name": "Inventory Allocation Agent",
+      "timestamp": "2024-07-03T14:35:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-05T16:36:02.967227",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "allocation_status": "fully_allocated",
+      "order_id": "ORDER12345",
+      "items": [
+        {
+          "product_id": "SKU-001",
+          "requested_quantity": 10,
+          "allocated_quantity": 10,
+          "warehouse_location": "WH-NY-001",
+          "availability_status": "available"
+        },
+        {
+          "product_id": "SKU-002",
+          "requested_quantity": 5,
+          "allocated_quantity": 5,
+          "warehouse_location": "WH-CA-002",
+          "availability_status": "available"
+        }
+      ],
+      "fulfillment_percentage": 100,
+      "stock_reservations": [
+        {
+          "product_id": "SKU-001",
+          "quantity": 10,
+          "reservation_id": "RES-987654",
+          "expires_at": "2024-07-04T15:00:00Z"
+        },
+        {
+          "product_id": "SKU-002",
+          "quantity": 5,
+          "reservation_id": "RES-123456",
+          "expires_at": "2024-07-04T15:00:00Z"
+        }
+      ],
+      "backorder_items": [],
+      "recommended_action": "fulfill",
+      "notes": "All requested items have been fully allocated and reserved. No backorders required."
+    },
+    "metadata": {
+      "agent_name": "Inventory Allocation Agent",
+      "timestamp": "2024-07-03T14:35:00Z"
+    }
+  }
+}

@@ -1,0 +1,277 @@
+{
+  "agent_name": "Analytics Agent",
+  "agent_id": "6984c5c187b7359b157dbe0e",
+  "agent_purpose": "analytics",
+  "description": "Provides comprehensive analytics on order processing metrics, identifies bottlenecks, analyzes trends, and generates actionable recommendations",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "query_type": "string",
+      "analysis_summary": "string",
+      "metrics": {
+        "total_orders": "number",
+        "orders_processed": "number",
+        "orders_in_progress": "number",
+        "orders_stuck": "number",
+        "average_processing_time": "number",
+        "automation_rate": "number",
+        "exception_rate": "number"
+      },
+      "trends": [
+        {
+          "period": "string",
+          "metric": "string",
+          "value": "number",
+          "change": "number"
+        }
+      ],
+      "top_issues": [
+        {
+          "issue": "string",
+          "count": "number",
+          "impact": "string"
+        }
+      ],
+      "recommendations": [
+        "string"
+      ],
+      "drill_down_data": {
+        "dispute_breakdown": [
+          {
+            "type": "string",
+            "count": "number"
+          }
+        ],
+        "stage_performance": [
+          {
+            "stage": "string",
+            "avg_time": "number",
+            "completion_rate": "number"
+          }
+        ],
+        "stuck_order_reasons": [
+          {
+            "reason": "string",
+            "count": "number"
+          }
+        ]
+      },
+      "visualization_data": "null"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "query_type": "kpi_summary",
+      "analysis_summary": "Order-to-Cash operational metrics indicate stable throughput with a high automation rate. Exception and dispute rates remain within acceptable thresholds, though minor bottlenecks are observed in the invoicing stage. Stuck orders are minimal, and average processing times are aligned with SLA standards.",
+      "metrics": {
+        "total_orders": 12500,
+        "orders_processed": 12030,
+        "orders_in_progress": 340,
+        "orders_stuck": 130,
+        "average_processing_time": 42,
+        "automation_rate": 87.3,
+        "exception_rate": 3.1
+      },
+      "trends": [
+        {
+          "period": "last 30 days",
+          "metric": "order_throughput",
+          "value": 12030,
+          "change": 2.8
+        },
+        {
+          "period": "last 30 days",
+          "metric": "average_processing_time",
+          "value": 42,
+          "change": -1.2
+        }
+      ],
+      "top_issues": [
+        {
+          "issue": "Invoice mismatch",
+          "count": 56,
+          "impact": "Delayed processing in invoicing stage"
+        },
+        {
+          "issue": "Document missing",
+          "count": 39,
+          "impact": "Orders require manual review"
+        },
+        {
+          "issue": "System timeout",
+          "count": 22,
+          "impact": "Temporary order holds"
+        }
+      ],
+      "recommendations": [
+        "Increase monitoring on invoicing stage to proactively resolve mismatches.",
+        "Enhance automation rules to reduce document-related manual holds.",
+        "Optimize system resources to further mitigate timeouts."
+      ],
+      "drill_down_data": {
+        "dispute_breakdown": [
+          {
+            "type": "Pricing",
+            "count": 17
+          },
+          {
+            "type": "Delivery",
+            "count": 24
+          },
+          {
+            "type": "Quality",
+            "count": 11
+          }
+        ],
+        "stage_performance": [
+          {
+            "stage": "Order Entry",
+            "avg_time": 10,
+            "completion_rate": 98.5
+          },
+          {
+            "stage": "Invoicing",
+            "avg_time": 18,
+            "completion_rate": 96.2
+          },
+          {
+            "stage": "Fulfillment",
+            "avg_time": 14,
+            "completion_rate": 97.8
+          }
+        ],
+        "stuck_order_reasons": [
+          {
+            "reason": "Approval pending",
+            "count": 55
+          },
+          {
+            "reason": "Data validation",
+            "count": 42
+          },
+          {
+            "reason": "Payment exception",
+            "count": 33
+          }
+        ]
+      },
+      "visualization_data": null
+    },
+    "metadata": {
+      "agent_name": "Analytics Agent",
+      "timestamp": "2024-06-17T09:42:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-05T16:36:29.528184",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "query_type": "kpi_summary",
+      "analysis_summary": "Order-to-Cash operational metrics indicate stable throughput with a high automation rate. Exception and dispute rates remain within acceptable thresholds, though minor bottlenecks are observed in the invoicing stage. Stuck orders are minimal, and average processing times are aligned with SLA standards.",
+      "metrics": {
+        "total_orders": 12500,
+        "orders_processed": 12030,
+        "orders_in_progress": 340,
+        "orders_stuck": 130,
+        "average_processing_time": 42,
+        "automation_rate": 87.3,
+        "exception_rate": 3.1
+      },
+      "trends": [
+        {
+          "period": "last 30 days",
+          "metric": "order_throughput",
+          "value": 12030,
+          "change": 2.8
+        },
+        {
+          "period": "last 30 days",
+          "metric": "average_processing_time",
+          "value": 42,
+          "change": -1.2
+        }
+      ],
+      "top_issues": [
+        {
+          "issue": "Invoice mismatch",
+          "count": 56,
+          "impact": "Delayed processing in invoicing stage"
+        },
+        {
+          "issue": "Document missing",
+          "count": 39,
+          "impact": "Orders require manual review"
+        },
+        {
+          "issue": "System timeout",
+          "count": 22,
+          "impact": "Temporary order holds"
+        }
+      ],
+      "recommendations": [
+        "Increase monitoring on invoicing stage to proactively resolve mismatches.",
+        "Enhance automation rules to reduce document-related manual holds.",
+        "Optimize system resources to further mitigate timeouts."
+      ],
+      "drill_down_data": {
+        "dispute_breakdown": [
+          {
+            "type": "Pricing",
+            "count": 17
+          },
+          {
+            "type": "Delivery",
+            "count": 24
+          },
+          {
+            "type": "Quality",
+            "count": 11
+          }
+        ],
+        "stage_performance": [
+          {
+            "stage": "Order Entry",
+            "avg_time": 10,
+            "completion_rate": 98.5
+          },
+          {
+            "stage": "Invoicing",
+            "avg_time": 18,
+            "completion_rate": 96.2
+          },
+          {
+            "stage": "Fulfillment",
+            "avg_time": 14,
+            "completion_rate": 97.8
+          }
+        ],
+        "stuck_order_reasons": [
+          {
+            "reason": "Approval pending",
+            "count": 55
+          },
+          {
+            "reason": "Data validation",
+            "count": 42
+          },
+          {
+            "reason": "Payment exception",
+            "count": 33
+          }
+        ]
+      },
+      "visualization_data": null
+    },
+    "metadata": {
+      "agent_name": "Analytics Agent",
+      "timestamp": "2024-06-17T09:42:00Z"
+    }
+  }
+}

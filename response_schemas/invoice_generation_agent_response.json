@@ -1,0 +1,119 @@
+{
+  "agent_name": "Invoice Generation Agent",
+  "agent_id": "6984c53a4dfee10d8ebb80c0",
+  "agent_purpose": "invoice_creator",
+  "description": "Generates detailed invoices with line items, tax calculations, payment terms, and delivery information for approved orders",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "invoice_status": "string",
+      "invoice_id": "string",
+      "order_id": "string",
+      "customer_id": "string",
+      "invoice_date": "string",
+      "due_date": "string",
+      "line_items": [
+        {
+          "product_id": "string",
+          "description": "string",
+          "quantity": "number",
+          "unit_price": "number",
+          "subtotal": "number"
+        }
+      ],
+      "subtotal": "number",
+      "tax_amount": "number",
+      "discount_amount": "number",
+      "total_amount": "number",
+      "payment_terms": "string",
+      "delivery_status": "string",
+      "delivery_method": "string",
+      "notes": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "invoice_status": "generated",
+      "invoice_id": "INV-10001",
+      "order_id": "ORD-20001",
+      "customer_id": "CUST-30001",
+      "invoice_date": "2024-06-11T14:00:00Z",
+      "due_date": "2024-07-11T14:00:00Z",
+      "line_items": [
+        {
+          "product_id": "PROD-40001",
+          "description": "Widget A",
+          "quantity": 10,
+          "unit_price": 25.5,
+          "subtotal": 255.0
+        },
+        {
+          "product_id": "PROD-40002",
+          "description": "Widget B",
+          "quantity": 5,
+          "unit_price": 50.0,
+          "subtotal": 250.0
+        }
+      ],
+      "subtotal": 505.0,
+      "tax_amount": 50.5,
+      "discount_amount": 25.0,
+      "total_amount": 530.5,
+      "payment_terms": "Net 30",
+      "delivery_status": "sent",
+      "delivery_method": "email",
+      "notes": "Thank you for your business. Payment is due within 30 days."
+    },
+    "metadata": {
+      "agent_name": "Invoice Generation Agent",
+      "timestamp": "2024-06-11T14:00:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-05T16:36:07.326387",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "invoice_status": "generated",
+      "invoice_id": "INV-10001",
+      "order_id": "ORD-20001",
+      "customer_id": "CUST-30001",
+      "invoice_date": "2024-06-11T14:00:00Z",
+      "due_date": "2024-07-11T14:00:00Z",
+      "line_items": [
+        {
+          "product_id": "PROD-40001",
+          "description": "Widget A",
+          "quantity": 10,
+          "unit_price": 25.5,
+          "subtotal": 255.0
+        },
+        {
+          "product_id": "PROD-40002",
+          "description": "Widget B",
+          "quantity": 5,
+          "unit_price": 50.0,
+          "subtotal": 250.0
+        }
+      ],
+      "subtotal": 505.0,
+      "tax_amount": 50.5,
+      "discount_amount": 25.0,
+      "total_amount": 530.5,
+      "payment_terms": "Net 30",
+      "delivery_status": "sent",
+      "delivery_method": "email",
+      "notes": "Thank you for your business. Payment is due within 30 days."
+    },
+    "metadata": {
+      "agent_name": "Invoice Generation Agent",
+      "timestamp": "2024-06-11T14:00:00Z"
+    }
+  }
+}

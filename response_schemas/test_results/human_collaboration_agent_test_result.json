@@ -1,0 +1,51 @@
+{
+  "agent_name": "Human Collaboration Agent",
+  "agent_id": "6984c59be3872e818824b4c3",
+  "test_message": "Present escalation: Order ORD-12345 stuck in credit check. Customer Acme Corp requesting $25,000 order but is $5,000 over credit limit. Payment history excellent (98% on-time). Recommend approval or require payment first?",
+  "expected_purpose": "assistant",
+  "timestamp": "2026-02-05T16:34:58.010114",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "escalation_id": "ESC-ORD-12345-001",
+      "order_id": "ORD-12345",
+      "escalation_type": "credit_risk",
+      "context_summary": "Order from Acme Corp for $25,000 is held at credit check. Customer is currently $5,000 over their established credit limit. Payment history is excellent (98% on-time). Decision required: approve credit overage due to strong payment performance or require pre-payment before fulfilling the order.",
+      "exception_details": {
+        "stage": "Credit Check",
+        "issue_description": "Customer is $5,000 over credit limit for a new $25,000 order. Outstanding credit risk exceeds policy limits.",
+        "impact_assessment": "Potential delay in order fulfillment may affect customer relationship. Approving overage could expose company to increased financial risk, but historical payment performance suggests low likelihood of default.",
+        "urgency": "high"
+      },
+      "recommended_experts": [
+        "Credit Risk Manager",
+        "Order-to-Cash Supervisor"
+      ],
+      "conversation_history": [
+        {
+          "speaker": "agent",
+          "message": "Order ORD-12345 for Acme Corp is held in credit check for exceeding credit limit by $5,000. Payment history is excellent. Recommend approval or require payment upfront?",
+          "timestamp": "2024-06-12T09:02:00Z"
+        }
+      ],
+      "human_decision": {
+        "decision_made": false,
+        "decision_type": "",
+        "resolution_notes": "",
+        "decision_maker": null
+      },
+      "workflow_actions": [
+        "Escalate to Credit Risk Manager for decision",
+        "Pause order fulfillment until credit decision or payment received"
+      ],
+      "escalation_resolved": false
+    },
+    "metadata": {
+      "agent_name": "Human Collaboration Agent",
+      "timestamp": "2024-06-12T09:02:01Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"escalation_id\": \"ESC-ORD-12345-001\",\n    \"order_id\": \"ORD-12345\",\n    \"escalation_type\": \"credit_risk\",\n    \"context_summary\": \"Order from Acme Corp for $25,000 is held at credit check. Customer is currently $5,000 over their established credit limit. Payment history is excellent (98% on-time). Decision required: approve credit overage due to strong payment performance or require pre-payment before fulfilling the order.\",\n    \"exception_details\": {\n      \"stage\": \"Credit Check\",\n      \"issue_description\": \"Customer is $5,000 over credit limit for a new $25,000 order. Outstanding credit risk exceeds policy limits.\",\n      \"impact_assessment\": \"Potential delay in order fulfillment may affect customer relationship. Approving overage could expose company to increased financial risk, but historical payment performance suggests low likelihood of default.\",\n      \"urgency\": \"high\"\n    },\n    \"recommended_experts\": [\"Credit Risk Manager\", \"Order-to-Cash Supervisor\"],\n    \"conversation_history\": [\n      {\n        \"speaker\": \"agent\",\n        \"message\": \"Order ORD-12345 for Acme Corp is held in credit check for exceeding credit limit by $5,000. Payment history is excellent. Recommend approval or require payment upfront?\",\n        \"timestamp\": \"2024-06-12T09:02:00Z\"\n      }\n    ],\n    \"human_decision\": {\n      \"decision_made\": false,\n      \"decision_type\": \"\",\n      \"resolution_notes\": \"\",\n      \"decision_maker\": null\n    },\n    \"workflow_actions\": [\n      \"Escalate to Credit Risk Manager for decision\",\n      \"Pause order fulfillment until credit decision or payment received\"\n    ],\n    \"escalation_resolved\": false\n  },\n  \"metadata\": {\n    \"agent_name\": \"Human Collaboration Agent\",\n    \"timestamp\": \"2024-06-12T09:02:01Z\"\n  }\n}"
+}

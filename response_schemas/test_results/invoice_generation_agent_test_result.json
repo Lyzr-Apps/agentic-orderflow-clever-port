@@ -1,0 +1,42 @@
+{
+  "agent_name": "Invoice Generation Agent",
+  "agent_id": "6984c53a4dfee10d8ebb80c0",
+  "test_message": "Generate invoice for order ORD-12345: Acme Manufacturing, 500 units SKU-7890 at $50/unit, total $25,000, payment terms Net 30.",
+  "expected_purpose": "invoice_creator",
+  "timestamp": "2026-02-05T16:34:42.097009",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "invoice_status": "generated",
+      "invoice_id": "INV-ORD-12345-001",
+      "order_id": "ORD-12345",
+      "customer_id": "Acme Manufacturing",
+      "invoice_date": "2024-06-11T18:30:00Z",
+      "due_date": "2024-07-11T18:30:00Z",
+      "line_items": [
+        {
+          "product_id": "SKU-7890",
+          "description": "Product SKU-7890",
+          "quantity": 500,
+          "unit_price": 50,
+          "subtotal": 25000
+        }
+      ],
+      "subtotal": 25000,
+      "tax_amount": 0,
+      "discount_amount": 0,
+      "total_amount": 25000,
+      "payment_terms": "Net 30",
+      "delivery_status": "sent",
+      "delivery_method": "email",
+      "notes": "Thank you for your business. Payment due within 30 days."
+    },
+    "metadata": {
+      "agent_name": "Invoice Generation Agent",
+      "timestamp": "2024-06-11T18:30:00Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"invoice_status\": \"generated\",\n    \"invoice_id\": \"INV-ORD-12345-001\",\n    \"order_id\": \"ORD-12345\",\n    \"customer_id\": \"Acme Manufacturing\",\n    \"invoice_date\": \"2024-06-11T18:30:00Z\",\n    \"due_date\": \"2024-07-11T18:30:00Z\",\n    \"line_items\": [\n      {\n        \"product_id\": \"SKU-7890\",\n        \"description\": \"Product SKU-7890\",\n        \"quantity\": 500,\n        \"unit_price\": 50,\n        \"subtotal\": 25000\n      }\n    ],\n    \"subtotal\": 25000,\n    \"tax_amount\": 0,\n    \"discount_amount\": 0,\n    \"total_amount\": 25000,\n    \"payment_terms\": \"Net 30\",\n    \"delivery_status\": \"sent\",\n    \"delivery_method\": \"email\",\n    \"notes\": \"Thank you for your business. Payment due within 30 days.\"\n  },\n  \"metadata\": {\n    \"agent_name\": \"Invoice Generation Agent\",\n    \"timestamp\": \"2024-06-11T18:30:00Z\"\n  }\n}"
+}

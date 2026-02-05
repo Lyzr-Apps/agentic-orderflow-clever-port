@@ -1,0 +1,61 @@
+{
+  "agent_name": "Order Processing Coordinator",
+  "agent_id": "6984c576e3872e818824b4c2",
+  "test_message": "Process new order ORD-12345 from Acme Manufacturing for 500 units of Product SKU-7890 at $25,000 total value. Customer has good credit history.",
+  "expected_purpose": "manager",
+  "timestamp": "2026-02-05T16:34:20.124748",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "workflow_status": "completed",
+      "order_id": "ORD-12345",
+      "processing_stages": {
+        "validation": {
+          "status": "completed",
+          "agent": "Order Validation Agent",
+          "result_summary": "Order validated successfully. Product, pricing, and customer eligibility confirmed."
+        },
+        "credit_check": {
+          "status": "completed",
+          "agent": "Credit Check Agent",
+          "result_summary": "Credit approved. Customer Acme Manufacturing has low risk and sufficient available credit."
+        },
+        "inventory": {
+          "status": "completed",
+          "agent": "Inventory Allocation Agent",
+          "result_summary": "Inventory fully allocated: 500 units of SKU-7890 reserved from Warehouse-A."
+        },
+        "invoicing": {
+          "status": "completed",
+          "agent": "Invoice Generation Agent",
+          "result_summary": "Invoice INV-ORD-12345-001 generated and sent via email. Payment terms: Net 30."
+        },
+        "dispute_resolution": {
+          "status": "skipped",
+          "agent": "Dispute Resolution Agent",
+          "result_summary": "No dispute present. Monitoring ongoing."
+        }
+      },
+      "escalations": [],
+      "order_summary": {
+        "customer_id": "Acme Manufacturing",
+        "total_amount": 25000.0,
+        "payment_status": "pending",
+        "fulfillment_status": "allocated",
+        "invoice_id": "INV-ORD-12345-001"
+      },
+      "next_actions": [
+        "Monitor for customer payment and potential disputes.",
+        "Initiate shipping as per fulfillment schedule."
+      ],
+      "human_intervention_required": false
+    },
+    "metadata": {
+      "agent_name": "Order Processing Coordinator",
+      "timestamp": "2024-06-21T16:05:00Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"workflow_status\": \"completed\",\n    \"order_id\": \"ORD-12345\",\n    \"processing_stages\": {\n      \"validation\": {\n        \"status\": \"completed\",\n        \"agent\": \"Order Validation Agent\",\n        \"result_summary\": \"Order validated successfully. Product, pricing, and customer eligibility confirmed.\"\n      },\n      \"credit_check\": {\n        \"status\": \"completed\",\n        \"agent\": \"Credit Check Agent\",\n        \"result_summary\": \"Credit approved. Customer Acme Manufacturing has low risk and sufficient available credit.\"\n      },\n      \"inventory\": {\n        \"status\": \"completed\",\n        \"agent\": \"Inventory Allocation Agent\",\n        \"result_summary\": \"Inventory fully allocated: 500 units of SKU-7890 reserved from Warehouse-A.\"\n      },\n      \"invoicing\": {\n        \"status\": \"completed\",\n        \"agent\": \"Invoice Generation Agent\",\n        \"result_summary\": \"Invoice INV-ORD-12345-001 generated and sent via email. Payment terms: Net 30.\"\n      },\n      \"dispute_resolution\": {\n        \"status\": \"skipped\",\n        \"agent\": \"Dispute Resolution Agent\",\n        \"result_summary\": \"No dispute present. Monitoring ongoing.\"\n      }\n    },\n    \"escalations\": [],\n    \"order_summary\": {\n      \"customer_id\": \"Acme Manufacturing\",\n      \"total_amount\": 25000.00,\n      \"payment_status\": \"pending\",\n      \"fulfillment_status\": \"allocated\",\n      \"invoice_id\": \"INV-ORD-12345-001\"\n    },\n    \"next_actions\": [\n      \"Monitor for customer payment and potential disputes.\",\n      \"Initiate shipping as per fulfillment schedule.\"\n    ],\n    \"human_intervention_required\": false\n  },\n  \"metadata\": {\n    \"agent_name\": \"Order Processing Coordinator\",\n    \"timestamp\": \"2024-06-21T16:05:00Z\"\n  }\n}"
+}

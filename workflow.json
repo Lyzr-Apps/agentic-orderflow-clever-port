@@ -1,0 +1,210 @@
+{
+  "workflow_name": "Order-to-Cash Automation System",
+  "description": "Complete end-to-end order processing workflow with validation, credit checking, inventory allocation, invoicing, dispute resolution, and analytics",
+  "nodes": [
+    {
+      "id": "order_input",
+      "type": "Input",
+      "label": "New Order (Webhook/API)",
+      "nodeCategory": "input",
+      "position": {"x": 100, "y": 200}
+    },
+    {
+      "id": "manager_coordinator",
+      "type": "Agent",
+      "label": "Order Processing Coordinator",
+      "nodeCategory": "agent",
+      "agent_id": "6984c576e3872e818824b4c2",
+      "agent_type": "manager",
+      "position": {"x": 400, "y": 200}
+    },
+    {
+      "id": "validation_agent",
+      "type": "Agent",
+      "label": "Order Validation Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6984c4f887b7359b157dbe06",
+      "agent_type": "sub-agent",
+      "position": {"x": 700, "y": 50}
+    },
+    {
+      "id": "credit_agent",
+      "type": "Agent",
+      "label": "Credit Check Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6984c5102309e1f6b8e94ef6",
+      "agent_type": "sub-agent",
+      "position": {"x": 700, "y": 150}
+    },
+    {
+      "id": "inventory_agent",
+      "type": "Agent",
+      "label": "Inventory Allocation Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6984c525fe7be79dde302256",
+      "agent_type": "sub-agent",
+      "position": {"x": 700, "y": 250}
+    },
+    {
+      "id": "invoice_agent",
+      "type": "Agent",
+      "label": "Invoice Generation Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6984c53a4dfee10d8ebb80c0",
+      "agent_type": "sub-agent",
+      "position": {"x": 700, "y": 350}
+    },
+    {
+      "id": "dispute_agent",
+      "type": "Agent",
+      "label": "Dispute Resolution Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6984c5532309e1f6b8e94ef9",
+      "agent_type": "sub-agent",
+      "position": {"x": 700, "y": 450}
+    },
+    {
+      "id": "human_collab_agent",
+      "type": "Agent",
+      "label": "Human Collaboration Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6984c59be3872e818824b4c3",
+      "agent_type": "independent",
+      "position": {"x": 700, "y": 550}
+    },
+    {
+      "id": "dashboard_input",
+      "type": "Input",
+      "label": "Dashboard Query",
+      "nodeCategory": "input",
+      "position": {"x": 100, "y": 700}
+    },
+    {
+      "id": "analytics_agent",
+      "type": "Agent",
+      "label": "Analytics Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6984c5c187b7359b157dbe0e",
+      "agent_type": "independent",
+      "position": {"x": 400, "y": 700}
+    },
+    {
+      "id": "order_output",
+      "type": "Output",
+      "label": "Order Processed",
+      "nodeCategory": "end",
+      "position": {"x": 1000, "y": 300}
+    },
+    {
+      "id": "analytics_output",
+      "type": "Output",
+      "label": "Analytics Results",
+      "nodeCategory": "end",
+      "position": {"x": 700, "y": 700}
+    }
+  ],
+  "edges": [
+    {"source": "order_input", "target": "manager_coordinator", "label": "New Order"},
+    {"source": "manager_coordinator", "target": "validation_agent", "label": "Validate"},
+    {"source": "manager_coordinator", "target": "credit_agent", "label": "Credit Check"},
+    {"source": "manager_coordinator", "target": "inventory_agent", "label": "Allocate"},
+    {"source": "manager_coordinator", "target": "invoice_agent", "label": "Invoice"},
+    {"source": "manager_coordinator", "target": "dispute_agent", "label": "Resolve"},
+    {"source": "manager_coordinator", "target": "human_collab_agent", "label": "Escalate"},
+    {"source": "validation_agent", "target": "order_output", "label": "Result"},
+    {"source": "credit_agent", "target": "order_output", "label": "Result"},
+    {"source": "inventory_agent", "target": "order_output", "label": "Result"},
+    {"source": "invoice_agent", "target": "order_output", "label": "Result"},
+    {"source": "dispute_agent", "target": "order_output", "label": "Result"},
+    {"source": "human_collab_agent", "target": "order_output", "label": "Decision"},
+    {"source": "dashboard_input", "target": "analytics_agent", "label": "Query"},
+    {"source": "analytics_agent", "target": "analytics_output", "label": "Insights"}
+  ],
+  "agents": {
+    "manager": {
+      "Order Processing Coordinator": {
+        "agent_id": "6984c576e3872e818824b4c2",
+        "description": "Orchestrates the end-to-end order-to-cash workflow",
+        "provider": "OpenAI",
+        "model": "gpt-4.1",
+        "temperature": 0.3,
+        "top_p": 1,
+        "managed_agents": [
+          "6984c4f887b7359b157dbe06",
+          "6984c5102309e1f6b8e94ef6",
+          "6984c525fe7be79dde302256",
+          "6984c53a4dfee10d8ebb80c0",
+          "6984c5532309e1f6b8e94ef9"
+        ]
+      }
+    },
+    "sub_agents": {
+      "Order Validation Agent": {
+        "agent_id": "6984c4f887b7359b157dbe06",
+        "description": "Validates incoming orders against pricing rules and catalogs",
+        "provider": "OpenAI",
+        "model": "gpt-4.1",
+        "temperature": 0.2,
+        "top_p": 1
+      },
+      "Credit Check Agent": {
+        "agent_id": "6984c5102309e1f6b8e94ef6",
+        "description": "Assesses customer creditworthiness and payment history",
+        "provider": "OpenAI",
+        "model": "gpt-4.1",
+        "temperature": 0.2,
+        "top_p": 1
+      },
+      "Inventory Allocation Agent": {
+        "agent_id": "6984c525fe7be79dde302256",
+        "description": "Checks inventory availability and reserves stock",
+        "provider": "OpenAI",
+        "model": "gpt-4.1",
+        "temperature": 0.2,
+        "top_p": 1
+      },
+      "Invoice Generation Agent": {
+        "agent_id": "6984c53a4dfee10d8ebb80c0",
+        "description": "Creates invoices and initiates delivery to customers",
+        "provider": "OpenAI",
+        "model": "gpt-4.1",
+        "temperature": 0.2,
+        "top_p": 1
+      },
+      "Dispute Resolution Agent": {
+        "agent_id": "6984c5532309e1f6b8e94ef9",
+        "description": "Analyzes and resolves customer disputes",
+        "provider": "OpenAI",
+        "model": "gpt-4.1",
+        "temperature": 0.4,
+        "top_p": 1
+      }
+    },
+    "independent": {
+      "Human Collaboration Agent": {
+        "agent_id": "6984c59be3872e818824b4c3",
+        "description": "Facilitates human-agent collaboration for escalations",
+        "provider": "OpenAI",
+        "model": "gpt-4.1",
+        "temperature": 0.5,
+        "top_p": 0.95
+      },
+      "Analytics Agent": {
+        "agent_id": "6984c5c187b7359b157dbe0e",
+        "description": "Provides operational analytics and insights",
+        "provider": "OpenAI",
+        "model": "gpt-4.1",
+        "temperature": 0.3,
+        "top_p": 1
+      }
+    }
+  },
+  "metadata": {
+    "created_at": "2026-02-05T00:00:00Z",
+    "total_agents": 8,
+    "manager_count": 1,
+    "sub_agent_count": 5,
+    "independent_count": 2,
+    "workflow_type": "Manager-SubAgent with Independent Agents"
+  }
+}

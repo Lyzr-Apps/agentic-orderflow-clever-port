@@ -1,0 +1,95 @@
+{
+  "agent_name": "Order Validation Agent",
+  "agent_id": "6984c4f887b7359b157dbe06",
+  "agent_purpose": "validator",
+  "description": "Validates order details against pricing rules, product catalog, and customer eligibility to ensure order accuracy before processing",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "validation_status": "string",
+      "order_id": "string",
+      "discrepancies": [
+        "any"
+      ],
+      "pricing_validation": {
+        "is_valid": "boolean",
+        "pricing_errors": [
+          "any"
+        ]
+      },
+      "product_validation": {
+        "is_valid": "boolean",
+        "product_errors": [
+          "any"
+        ]
+      },
+      "customer_validation": {
+        "is_valid": "boolean",
+        "customer_errors": [
+          "any"
+        ]
+      },
+      "recommended_action": "string",
+      "escalation_reason": "null"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "validation_status": "valid",
+      "order_id": "ORD-123456",
+      "discrepancies": [],
+      "pricing_validation": {
+        "is_valid": true,
+        "pricing_errors": []
+      },
+      "product_validation": {
+        "is_valid": true,
+        "product_errors": []
+      },
+      "customer_validation": {
+        "is_valid": true,
+        "customer_errors": []
+      },
+      "recommended_action": "approve",
+      "escalation_reason": null
+    },
+    "metadata": {
+      "agent_name": "Order Validation Agent",
+      "timestamp": "2024-07-19T14:36:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-05T16:35:54.778077",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "validation_status": "valid",
+      "order_id": "ORD-123456",
+      "discrepancies": [],
+      "pricing_validation": {
+        "is_valid": true,
+        "pricing_errors": []
+      },
+      "product_validation": {
+        "is_valid": true,
+        "product_errors": []
+      },
+      "customer_validation": {
+        "is_valid": true,
+        "customer_errors": []
+      },
+      "recommended_action": "approve",
+      "escalation_reason": null
+    },
+    "metadata": {
+      "agent_name": "Order Validation Agent",
+      "timestamp": "2024-07-19T14:36:00Z"
+    }
+  }
+}

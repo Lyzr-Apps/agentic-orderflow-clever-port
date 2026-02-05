@@ -1,0 +1,99 @@
+{
+  "agent_name": "Credit Check Agent",
+  "agent_id": "6984c5102309e1f6b8e94ef6",
+  "agent_purpose": "credit_assessor",
+  "description": "Assesses customer creditworthiness by analyzing credit limits, outstanding balances, payment history, and risk factors to approve or reject orders",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "credit_status": "string",
+      "customer_id": "string",
+      "order_id": "string",
+      "credit_limit": "number",
+      "order_value": "number",
+      "available_credit": "number",
+      "risk_level": "string",
+      "payment_history": {
+        "on_time_percentage": "number",
+        "outstanding_balance": "number",
+        "overdue_invoices": "number"
+      },
+      "risk_factors": [
+        "string"
+      ],
+      "recommended_action": "string",
+      "approval_conditions": [
+        "string"
+      ]
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "credit_status": "requires_review",
+      "customer_id": "CUST123456",
+      "order_id": "ORD987654",
+      "credit_limit": 50000,
+      "order_value": 60000,
+      "available_credit": 20000,
+      "risk_level": "medium",
+      "payment_history": {
+        "on_time_percentage": 85,
+        "outstanding_balance": 15000,
+        "overdue_invoices": 2
+      },
+      "risk_factors": [
+        "Order value exceeds credit limit",
+        "Outstanding balance present",
+        "Multiple overdue invoices"
+      ],
+      "recommended_action": "escalate",
+      "approval_conditions": [
+        "Management review required for orders over credit limit",
+        "Settle outstanding overdue invoices prior to approval"
+      ]
+    },
+    "metadata": {
+      "agent_name": "Credit Check Agent",
+      "timestamp": "2024-07-08T14:37:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-05T16:35:58.580111",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "credit_status": "requires_review",
+      "customer_id": "CUST123456",
+      "order_id": "ORD987654",
+      "credit_limit": 50000,
+      "order_value": 60000,
+      "available_credit": 20000,
+      "risk_level": "medium",
+      "payment_history": {
+        "on_time_percentage": 85,
+        "outstanding_balance": 15000,
+        "overdue_invoices": 2
+      },
+      "risk_factors": [
+        "Order value exceeds credit limit",
+        "Outstanding balance present",
+        "Multiple overdue invoices"
+      ],
+      "recommended_action": "escalate",
+      "approval_conditions": [
+        "Management review required for orders over credit limit",
+        "Settle outstanding overdue invoices prior to approval"
+      ]
+    },
+    "metadata": {
+      "agent_name": "Credit Check Agent",
+      "timestamp": "2024-07-08T14:37:00Z"
+    }
+  }
+}

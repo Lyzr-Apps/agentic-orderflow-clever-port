@@ -1,0 +1,44 @@
+{
+  "agent_name": "Order Validation Agent",
+  "agent_id": "6984c4f887b7359b157dbe06",
+  "test_message": "Validate order ORD-12345: Customer Acme Corp, Product SKU-7890, Quantity 500, Price $25,000. Check against pricing rules and product catalog.",
+  "expected_purpose": "validator",
+  "timestamp": "2026-02-05T16:34:25.976843",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "validation_status": "invalid",
+      "order_id": "ORD-12345",
+      "discrepancies": [
+        {
+          "field": "price",
+          "issue": "Order total of $25,000 for 500 units (SKU-7890) does not match standard or contracted pricing. Pricing deviation detected.",
+          "severity": "high"
+        }
+      ],
+      "pricing_validation": {
+        "is_valid": false,
+        "pricing_errors": [
+          "Submitted price of $50 per unit does not match approved rate for SKU-7890."
+        ]
+      },
+      "product_validation": {
+        "is_valid": true,
+        "product_errors": []
+      },
+      "customer_validation": {
+        "is_valid": true,
+        "customer_errors": []
+      },
+      "recommended_action": "correct",
+      "escalation_reason": null
+    },
+    "metadata": {
+      "agent_name": "Order Validation Agent",
+      "timestamp": "2024-06-10T14:42:15Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"validation_status\": \"invalid\",\n    \"order_id\": \"ORD-12345\",\n    \"discrepancies\": [\n      {\n        \"field\": \"price\",\n        \"issue\": \"Order total of $25,000 for 500 units (SKU-7890) does not match standard or contracted pricing. Pricing deviation detected.\",\n        \"severity\": \"high\"\n      }\n    ],\n    \"pricing_validation\": {\n      \"is_valid\": false,\n      \"pricing_errors\": [\n        \"Submitted price of $50 per unit does not match approved rate for SKU-7890.\"\n      ]\n    },\n    \"product_validation\": {\n      \"is_valid\": true,\n      \"product_errors\": []\n    },\n    \"customer_validation\": {\n      \"is_valid\": true,\n      \"customer_errors\": []\n    },\n    \"recommended_action\": \"correct\",\n    \"escalation_reason\": null\n  },\n  \"metadata\": {\n    \"agent_name\": \"Order Validation Agent\",\n    \"timestamp\": \"2024-06-10T14:42:15Z\"\n  }\n}"
+}

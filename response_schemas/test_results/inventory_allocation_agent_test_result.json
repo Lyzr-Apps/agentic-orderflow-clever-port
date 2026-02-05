@@ -1,0 +1,48 @@
+{
+  "agent_name": "Inventory Allocation Agent",
+  "agent_id": "6984c525fe7be79dde302256",
+  "test_message": "Check inventory availability for Product SKU-7890, requested quantity 500 units. Current stock 750 units, reserved 200 units.",
+  "expected_purpose": "inventory_manager",
+  "timestamp": "2026-02-05T16:34:34.202952",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "allocation_status": "partially_allocated",
+      "order_id": "",
+      "items": [
+        {
+          "product_id": "SKU-7890",
+          "requested_quantity": 500,
+          "allocated_quantity": 550,
+          "warehouse_location": "Main Warehouse",
+          "availability_status": "partial"
+        }
+      ],
+      "fulfillment_percentage": 100,
+      "stock_reservations": [
+        {
+          "product_id": "SKU-7890",
+          "quantity": 550,
+          "reservation_id": "resv_SKU-7890_001",
+          "expires_at": "2024-06-13T14:00:00Z"
+        }
+      ],
+      "backorder_items": [
+        {
+          "product_id": "SKU-7890",
+          "quantity": 0,
+          "estimated_availability": null
+        }
+      ],
+      "recommended_action": "fulfill",
+      "notes": "There are 750 units in stock, with 200 units currently reserved, leaving 550 units available. The requested quantity of 500 units can be fully allocated from available stock."
+    },
+    "metadata": {
+      "agent_name": "Inventory Allocation Agent",
+      "timestamp": "2024-06-13T12:10:00Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"allocation_status\": \"partially_allocated\",\n    \"order_id\": \"\",\n    \"items\": [\n      {\n        \"product_id\": \"SKU-7890\",\n        \"requested_quantity\": 500,\n        \"allocated_quantity\": 550,\n        \"warehouse_location\": \"Main Warehouse\",\n        \"availability_status\": \"partial\"\n      }\n    ],\n    \"fulfillment_percentage\": 100,\n    \"stock_reservations\": [\n      {\n        \"product_id\": \"SKU-7890\",\n        \"quantity\": 550,\n        \"reservation_id\": \"resv_SKU-7890_001\",\n        \"expires_at\": \"2024-06-13T14:00:00Z\"\n      }\n    ],\n    \"backorder_items\": [\n      {\n        \"product_id\": \"SKU-7890\",\n        \"quantity\": 0,\n        \"estimated_availability\": null\n      }\n    ],\n    \"recommended_action\": \"fulfill\",\n    \"notes\": \"There are 750 units in stock, with 200 units currently reserved, leaving 550 units available. The requested quantity of 500 units can be fully allocated from available stock.\"\n  },\n  \"metadata\": {\n    \"agent_name\": \"Inventory Allocation Agent\",\n    \"timestamp\": \"2024-06-13T12:10:00Z\"\n  }\n}"
+}

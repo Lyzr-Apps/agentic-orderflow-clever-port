@@ -1,0 +1,95 @@
+{
+  "agent_name": "Dispute Resolution Agent",
+  "agent_id": "6984c5532309e1f6b8e94ef9",
+  "agent_purpose": "dispute_resolver",
+  "description": "Analyzes and resolves customer disputes related to pricing, billing errors, and invoice discrepancies with automated or escalated resolutions",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "dispute_status": "string",
+      "dispute_id": "string",
+      "order_id": "string",
+      "customer_id": "string",
+      "dispute_type": "string",
+      "dispute_amount": "number",
+      "resolution_type": "string",
+      "auto_resolved": "boolean",
+      "resolution_details": {
+        "action_taken": "string",
+        "amount": "number",
+        "resolution_notes": "string"
+      },
+      "escalation_required": "boolean",
+      "escalation_reason": "null",
+      "recommended_actions": [
+        "string"
+      ],
+      "customer_communication": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "dispute_status": "resolved",
+      "dispute_id": "DSP123456",
+      "order_id": "ORD78910",
+      "customer_id": "CUST456789",
+      "dispute_type": "delivery",
+      "dispute_amount": 45.0,
+      "resolution_type": "refund",
+      "auto_resolved": true,
+      "resolution_details": {
+        "action_taken": "Full refund issued due to late delivery.",
+        "amount": 45.0,
+        "resolution_notes": "Customer experienced a two-day delay beyond the promised delivery date. A full refund was processed to acknowledge the inconvenience and maintain satisfaction."
+      },
+      "escalation_required": false,
+      "escalation_reason": null,
+      "recommended_actions": [
+        "Confirm delivery process improvements",
+        "Notify logistics partner of delay issue"
+      ],
+      "customer_communication": "We apologize for the delay in your delivery. A full refund of $45.00 has been processed to your original payment method. Thank you for your understanding."
+    },
+    "metadata": {
+      "agent_name": "Dispute Resolution Agent",
+      "timestamp": "2024-06-12T15:30:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-05T16:36:12.063050",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "dispute_status": "resolved",
+      "dispute_id": "DSP123456",
+      "order_id": "ORD78910",
+      "customer_id": "CUST456789",
+      "dispute_type": "delivery",
+      "dispute_amount": 45.0,
+      "resolution_type": "refund",
+      "auto_resolved": true,
+      "resolution_details": {
+        "action_taken": "Full refund issued due to late delivery.",
+        "amount": 45.0,
+        "resolution_notes": "Customer experienced a two-day delay beyond the promised delivery date. A full refund was processed to acknowledge the inconvenience and maintain satisfaction."
+      },
+      "escalation_required": false,
+      "escalation_reason": null,
+      "recommended_actions": [
+        "Confirm delivery process improvements",
+        "Notify logistics partner of delay issue"
+      ],
+      "customer_communication": "We apologize for the delay in your delivery. A full refund of $45.00 has been processed to your original payment method. Thank you for your understanding."
+    },
+    "metadata": {
+      "agent_name": "Dispute Resolution Agent",
+      "timestamp": "2024-06-12T15:30:00Z"
+    }
+  }
+}
